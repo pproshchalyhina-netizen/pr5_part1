@@ -1,0 +1,33 @@
+
+openapi: 3.0.0
+info:
+  title: Recipe API
+  version: 1.0.0
+paths:
+  /recipes:
+    get:
+      summary: Get recipes
+      responses:
+        '200':
+          description: OK
+    post:
+      summary: Create recipe
+      responses:
+        '201':
+          description: Created
+  /recipes/{id}:
+    get:
+      summary: Get recipe
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200': { description: OK }
+        '404': { description: Not found }
+    delete:
+      summary: Delete recipe
+      responses:
+        '204': { description: Deleted }
